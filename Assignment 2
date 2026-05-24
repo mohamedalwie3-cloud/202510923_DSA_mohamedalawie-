@@ -1,0 +1,42 @@
+#include <iostream>
+using namespace std;
+
+
+string checkResult(float average) {
+    if (average >= 50)
+        return "Pass";
+    else
+        return "Fail";
+}
+
+int main() {
+    string name;
+    int marks[3];
+    char choice;
+
+    do {
+        cout << "Enter student name: ";
+        cin >> name;
+
+        int total = 0;
+        for (int i = 0; i < 3; i++) {
+            cout << "Enter mark for subject " << i+1 << ": ";
+            cin >> marks[i];
+            total += marks[i];
+        }
+
+        float average = total / 3.0;
+
+        cout << "\n--- Result ---\n";
+        cout << "Name: " << name << endl;
+        cout << "Total: " << total << endl;
+        cout << "Average: " << average << endl;
+        cout << "Result: " << checkResult(average) << endl;
+
+        cout << "\nDo you want to enter another student? (y/n): ";
+        cin >> choice;
+
+    } while (choice == 'y' || choice == 'Y');
+
+    return 0;
+}
